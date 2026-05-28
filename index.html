@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitCheck Pro Ultimate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        html { scroll-behavior: smooth; }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .glass-dark { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .gradient-text { background: linear-gradient(to right, #60a5fa, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .floating { animation: floating 4s ease-in-out infinite; }
+        @keyframes floating { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
+        .glow { box-shadow: 0 0 40px rgba(59, 130, 246, 0.35); }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-slate-950 via-slate-900 to-black text-white min-h-screen">
+
+<div class="fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse"></div>
+</div>
+
+<header class="sticky top-0 z-40 glass">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <button onclick="toggleProfile()">
+                <img id="headerProfileImage" src="https://cdn-icons-png.flaticon.com/512/847/847969.png" class="w-12 h-12 rounded-full border-2 border-blue-500 object-cover hover:scale-110 transition-all duration-300 glow">
+            </button>
+            <div>
+                <h1 class="text-3xl md:text-4xl font-extrabold gradient-text">FitCheck Pro 🏋️‍♂️</h1>
+                <p class="text-xs text-slate-400 mt-1">Smart AI Fitness Dashboard</p>
+            </div>
+            <button onclick="toggleAbout()" class="ml-3 px-5 py-2 rounded-2xl glass hover:border-blue-500 transition-all duration-300 hover:scale-105 font-semibold text-sm">ABOUT</button>
+        </div>
+    </div>
+</header>
+
+<div id="profilePopup" class="hidden fixed top-24 left-4 z-50 w-[95%] md:w-96 glass rounded-[2rem] shadow-2xl overflow-hidden p-6 space-y-4">
+    <div class="flex items-center gap-4 border-b border-white/10 pb-4">
+        <img id="profilePreview" src="https://cdn-icons-png.flaticon.com/512/847/847969.png" class="w-20 h-20 rounded-full border-4 border-blue-500 object-cover">
+        <div>
+            <h2 id="profileHeading" class="text-2xl font-bold">Complete Profile</h2>
+            <p class="text-xs text-slate-400">Personalized fitness identity</p>
+        </div>
+    </div>
+    <input type="file" id="profileImage" accept="image/*" class="w-full text-sm text-slate-400">
+    <input type="text" id="userName" placeholder="Full Name" class="w-full px-5 py-3 rounded-xl bg-slate-950 border border-white/10 focus:outline-none focus:border-blue-500">
+    <input type="number" id="userAge" placeholder="Age" class="w-full px-5 py-3 rounded-xl bg-slate-950 border border-white/10 focus:outline-none focus:border-blue-500">
+    <select id="userGender" class="w-full px-5 py-3 rounded-xl bg-slate-950 border border-white/10 text-white">
+        <option>Male</option><option>Female</option><option>Other</option>
+    </select>
+    <select id="fitnessGoal" class="w-full px-5 py-3 rounded-xl bg-slate-950 border border-white/10 text-white">
+        <option>Weight Loss</option><option>Muscle Gain</option><option>Maintenance</option>
+    </select>
+    <button onclick="saveProfile()" class="w-full bg-emerald-600 hover:bg-emerald-500 py-3 rounded-xl font-bold transition-all">Save Profile</button>
+</div>
+
+<div id="aboutPopup" class="hidden fixed top-24 right-4 z-50 w-[95%] md:w-[450px] glass rounded-[2rem] shadow-2xl p-6 overflow-y-auto max-h-[80vh]">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-3xl font-extrabold gradient-text">About FitCheck Pro</h2>
+        <button onclick="toggleAbout()" class="text-slate-400 text-2xl">✕</button>
+    </div>
+    <div class="space-y-4 text-slate-300">
+        <p><span class="font-bold text-white">Ayush Agnihotri</span> is the creator and developer of FitCheck Pro.</p>
+        <p>This intelligent hub crafts dynamically adaptive circuits depending on computed BMI records, providing user streak retention maps natively.</p>
+    </div>
+</div>
+
+<section class="max-w-7xl mx-auto px-4 py-16">
+    <div class="grid lg:grid-cols-2 gap-14 items-center">
+        <div>
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm mb-6">⚡ AI Workout Routing Engine</div>
+            <h1 class="text-5xl md:text-7xl font-extrabold leading-tight">Transform <span class="gradient-text">Your Body</span> With Daily Circuits</h1>
+            <p class="mt-6 text-slate-400 text-lg">Calculate your biometric baseline data below to generate your curated 30-day cross-training program.</p>
+            <button id="startJourneyBtn" class="mt-8 bg-blue-600 hover:bg-blue-500 px-8 py-4 rounded-2xl font-bold shadow-xl transition-all duration-300 hover:scale-105">Start Fitness Journey</button>
+        </div>
+        <div class="glass rounded-[2rem] p-4 floating">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800" class="rounded-[2rem] w-full h-[400px] object-cover" alt="Workout Gym">
+        </div>
+    </div>
+</section>
+
+<section id="bmiSection" class="max-w-4xl mx-auto px-4 pb-20">
+    <div class="glass rounded-[2rem] p-8 shadow-2xl">
+        <h2 class="text-4xl font-extrabold text-center mb-8">Biometric Diagnostic Setup</h2>
+        <form id="bmiForm" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <input type="number" id="weight" step="0.1" placeholder="Weight (kg)" required class="px-5 py-4 rounded-xl bg-slate-950 border border-white/10 focus:outline-none focus:border-blue-500">
+                <input type="number" id="height" step="0.1" placeholder="Height (cm)" required class="px-5 py-4 rounded-xl bg-slate-950 border border-white/10 focus:outline-none focus:border-blue-500">
+            </div>
+            <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 py-4 rounded-xl font-bold text-lg">Analyze Metrics & Generate Plan</button>
+        </form>
+        <div id="result" class="hidden mt-8 text-center border-t border-white/10 pt-6">
+            <h3 id="bmiValue" class="text-5xl font-extrabold text-blue-400">0</h3>
+            <p id="bmiCategory" class="text-xl font-bold mt-2"></p>
+            <p id="bmiMessage" class="text-slate-400 mt-1"></p>
+        </div>
+    </div>
+</section>
+
+<section id="recommendationSection" class="hidden max-w-7xl mx-auto px-4 pb-24 space-y-10">
+    <div class="glass rounded-[2rem] p-8">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+            <div>
+                <h2 class="text-3xl font-extrabold">📆 Your Personalized 30-Day Calendar</h2>
+                <p class="text-slate-400 text-sm">Select unlocked days below to pull up your specific dynamic routines.</p>
+            </div>
+            <div class="px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-xl font-semibold text-sm">
+                Status: <span id="calendarStatusText">Day 1 Ready</span>
+            </div>
+        </div>
+        <div id="calendarGrid" class="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-10 gap-3"></div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-10">
+        <div class="glass rounded-[2rem] p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold flex items-center gap-2">🏋️ <span id="circuitTitleDay">Day 1</span> Dynamic Protocol</h3>
+                <button id="launchCircuitBtn" class="bg-emerald-600 hover:bg-emerald-500 px-5 py-2.5 rounded-xl font-bold text-sm transition-all hover:scale-105 shadow-lg">Launch Active Circuit</button>
+            </div>
+            <div id="exerciseList" class="space-y-3"></div>
+        </div>
+        <div class="glass rounded-[2rem] p-8">
+            <h3 class="text-2xl font-bold mb-6 flex items-center gap-2"> salads 🥗 Targeted Meal Plan</h3>
+            <div id="dietList" class="space-y-3"></div>
+        </div>
+    </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 pb-24">
+    <div class="glass rounded-[2rem] p-8">
+        <h2 class="text-3xl font-extrabold mb-6">🌟 Community Profiles</h2>
+        <div id="usersList" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+</section>
+
+<div id="circuitPlayerModal" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-filter backdrop-blur-xl flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl glass-dark rounded-[2.5rem] p-6 md:p-8 relative border border-white/10 text-center space-y-6">
+        <button onclick="terminateCircuit()" class="absolute top-6 right-6 text-slate-400 hover:text-white text-xl p-2">✕ Close</button>
+        <div class="text-left">
+            <span id="playerDayTag" class="px-3 py-1 bg-blue-500/20 text-blue-400 border border-blue-500/30 text-xs font-bold rounded-full uppercase tracking-wider">Day 1 Track</span>
+            <h2 id="playerName" class="text-3xl md:text-4xl font-extrabold mt-2 text-white">Exercise Setup</h2>
+            <p id="playerStepTracker" class="text-slate-400 text-sm mt-1">Movement 1 of 10</p>
+        </div>
+        <div class="w-full h-64 md:h-80 rounded-2xl overflow-hidden bg-slate-900 border border-white/5 relative">
+            <img id="playerImage" src="" class="w-full h-full object-cover" alt="Circuit Step Preview">
+        </div>
+        <div class="flex flex-col items-center justify-center space-y-2">
+            <div class="text-6xl font-black text-blue-400 tabular-nums" id="playerCountdown">30</div>
+            <p class="text-xs tracking-widest text-slate-500 font-bold uppercase">Seconds Remaining</p>
+        </div>
+        <div class="flex justify-center gap-4 items-center">
+            <button id="playerPauseBtn" onclick="togglePlayerPause()" class="px-6 py-3 bg-slate-800 hover:bg-slate-700 rounded-xl font-bold text-sm min-w-[100px]">Pause</button>
+            <button onclick="advanceCircuitStep()" class="px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold text-sm min-w-[100px]">Skip ➔</button>
+        </div>
+    </div>
+</div>
+
+<script>
+/* WORKOUT DATA POOLS CATEGORIZED BY BMI CLASS */
+const WORKOUT_DATABASE = {
+    Underweight: {
+        day1: [
+            { name: "Push-Ups", img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500" },
+            { name: "Bodyweight Squats", img: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=500" },
+            { name: "Plank Hold", img: "https://images.unsplash.com/photo-1566241477600-ac026ad43874?w=500" },
+            { name: "Lunges", img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500" },
+            { name: "Glute Bridges", img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500" },
+            { name: "Diamond Pushups", img: "https://images.unsplash.com/photo-1598971639058-aba3c3219ca6?w=500" },
+            { name: "Chair Dips", img: "https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=500" },
+            { name: "Wall Sit", img: "https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=500" },
+            { name: "Supermans", img: "https://images.unsplash.com/photo-1607962837359-5e7e89f866de?w=500" },
+            { name: "Cobra Stretch", img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500" }
+        ],
+        day2: [
+            { name: "Push-Ups", img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500" }, // Repeats
+            { name: "Bodyweight Squats", img: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=500" }, // Repeats
+            { name: "Plank Hold", img: "https://images.unsplash.com/photo-1566241477600-ac026ad43874?w=500" }, // Repeats
+            { name: "Pike Pushups", img: "https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=500" },
+            { name: "Jump Squats", img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500" },
+            { name: "Walking Lunges", img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500" },
+            { name: "Inverted Rows", img: "https://images.unsplash.com/photo-1598971639058-aba3c3219ca6?w=500" },
+            { name: "Flutter Kicks", img: "https://images.unsplash.com/photo-1566241477600-ac026ad43874?w=500" },
+            { name: "Bird Dogs", img: "https://images.unsplash.com/photo-1607962837359-5e7e89f866de?w=500" },
+            { name: "Child's Pose", img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500" }
+        ],
+        diet: ["🥛 Protein shakes", "🍗 Chicken & eggs", "🥜 Peanut butter", "🍚 Rice and oats"]
+    },
+    Normal: {
+        day1: [
+            { name: "Jumping Jacks", img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500" },
+            { name: "Burpees", img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500" },
+            { name: "Mountain Climbers", img: "https://images.unsplash.com/photo-1598971639058-aba3c3219ca6?w=500" },
+            { name: "Standard Squats", img: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=500" },
+            { name: "High Knees", img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500" },
+            { name: "Bicycle Crunches", img: "https://images.unsplash.com/photo-1566241477600-ac026ad43874?w=500" },
+            { name: "Pushups to T-Plank", img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500" },
+            { name: "Skater Hops", img: "https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=500" },
+            { name: "Plank Jacks", img: "https://images.unsplash.com/photo-1566241477600-ac026ad43874?w=500" },
+            { name: "Quad Stretch", img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500" }
+        ],
+        day2: [
+            { name: "Jumping Jacks", img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500" }, // Repeats
+            { name: "Burpees", img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500" }, // Repeats
+            { name: "Mountain Climbers", img: "https://images.unsplash.com/photo-1598971639058-aba3c3219ca6?w=500" }, // Repeats
+            { name: "Plyometric Lunges", img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500" },
+            { name: "Tuck Jumps", img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500" },
+            { name: "Russian Twists", img: "https://images.unsplash.com/photo-1566241477600-ac026ad43874?w=500" },
+            { name: "Tricep Pushups", img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500" },
+            { name: "Frog Leaps", img: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=500" },
+            { name: "Side Plank Left/Right", img: "https://images.unsplash.com/photo-1566241477600-ac026ad43874?w=500" },
+            { name: "Hamstring Release", img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500" }
+        ],
+        diet: ["🥗 Balanced complex meals", "🍎 Fruits", "🥚 Lean organic proteins", "💧 Cellular Hydration"]
+    },
+    Overweight: {
+        day1: [
+            { name: "Low-Impact Stepping", img: "https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=500" },
+            { name: "Incline Pushups", img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500" },
+            { name: "Assisted Squats", img: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=500" },
+            { name: "Marching in Place", img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500" },
+            { name: "Knee Taps", img: "https://images.unsplash.com/photo-1598971639058-aba3c3219ca6?w=500" },
+            { name: "Wall Plank Hold", img: "https://images.unsplash.com/photo-1566241477600-ac026ad43874?w=500" },
+            { name: "Step Lunges", img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500" },
+            { name: "Seated Leg Extensions", img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500" },
+            { name: "Arm Circles", img: "https://images.unsplash.com/photo-1607962837359-5e7e89f866de?w=500" },
+            { name: "Torso Twists", img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500" }
+        ],
+        day2: [
+            { name: "Low-Impact Stepping", img: "https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=500" }, // Repeats
+            { name: "Incline Pushups", img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500" }, // Repeats
+            { name: "Assisted Squats", img: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=500" }, // Repeats
+            { name: "Side Step Swings", img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500" },
+            { name: "Modified Mountain Climbers", img: "https://images.unsplash.com/photo-1598971639058-aba3c3219ca6?w=500" },
+            { name: "Seated Flutter Kicks", img: "https://images.unsplash.com/photo-1566241477600-ac026ad43874?w=500" },
+            { name: "Wall Sits", img: "https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=500" },
+            { name: "Counter-top Dips", img: "https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=500" },
+            { name: "Cat-Cow Stretch", img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500" },
+            { name: "Shoulder Openers", img: "https://images.unsplash.com/photo-1607962837359-5e7e89f866de?w=500" }
+        ],
+        diet: ["🥦 High fiber foods", "🍗 Lean high-density protein", "🚫 Zero refined processed sugar", "🥗 Raw salads & greens"]
+    }
+};
+
+/* SYSTEM GLOBAL APP VARIABLES */
+let currentBmiCategory = "Normal";
+let selectedTargetDay = 1;
+let appStreakUnlockedDay = 1;
+
+// Circuit Player State Variables
+let currentActiveIndex = 0;
+let circuitTimerInstance = null;
+let countdownSecsRemaining = 30;
+let isPlayerRunningState = false;
+
+/* WINDOW INITIALIZATION EVENT HOOK */
+window.onload = function(){
+    const savedProfile = JSON.parse(localStorage.getItem("fitcheck_profile"));
+    if(savedProfile){
+        document.getElementById("profileHeading").innerText = savedProfile.name;
+        document.getElementById("profilePreview").src = savedProfile.image;
+        document.getElementById("headerProfileImage").src = savedProfile.image;
+        document.getElementById("userName").value = savedProfile.name;
+        document.getElementById("userAge").value = savedProfile.age === "N/A" ? "" : savedProfile.age;
+        document.getElementById("userGender").value = savedProfile.gender;
+        document.getElementById("fitnessGoal").value = savedProfile.goal;
+    }
+    
+    // Pull saved unlocked milestones from local system database
+    appStreakUnlockedDay = parseInt(localStorage.getItem("fitcheck_unlocked_day")) || 1;
+    renderUsers();
+};
+
+/* ELEMENT INTERACTION HANDLERS */
+function toggleProfile(){ document.getElementById("profilePopup").classList.toggle("hidden"); }
+function toggleAbout(){ document.getElementById("aboutPopup").classList.toggle("hidden"); }
+
+document.getElementById("startJourneyBtn").addEventListener("click", function() {
+    document.getElementById("bmiSection").scrollIntoView({ behavior: 'smooth' });
+});
+
+/* SAVE CURRENT IDENTITY CORE METHOD */
+function saveProfile(){
+    const inputName = document.getElementById("userName").value.trim();
+    if(!inputName) { alert("Please complete your full name label."); return; }
+
+    const identityObject = {
+        name: inputName,
+        age: document.getElementById("userAge").value || "N/A",
+        gender: document.getElementById("userGender").value,
+        goal: document.getElementById("fitnessGoal").value,
+        image: document.getElementById("profilePreview").src
+    };
+
+    localStorage.setItem("fitcheck_profile", JSON.stringify(identityObject));
+
+    let arrayStore = JSON.parse(localStorage.getItem("fitcheck_users")) || [];
+    const duplicationMatchIndex = arrayStore.findIndex(element => element.name.toLowerCase() === identityObject.name.toLowerCase());
+    
+    if(duplicationMatchIndex !== -1) arrayStore[duplicationMatchIndex] = identityObject;
+    else arrayStore.push(identityObject);
+
+    localStorage.setItem("fitcheck_users", JSON.stringify(arrayStore));
+
+    document.getElementById("profileHeading").innerText = identityObject.name;
+    document.getElementById("headerProfileImage").src = identityObject.image;
+
+    renderUsers();
+    toggleProfile();
+    alert("Profile configurations registered locally!");
+}
+
+/* BASELINE PROFILE AVATAR ENCODING HANDLER */
+document.getElementById("profileImage").addEventListener("change", function(e){
+    const selectedFile = e.target.files[0];
+    if(selectedFile){
+        const readerInstance = new FileReader();
+        readerInstance.onload = function(evt){
+            document.getElementById("profilePreview").src = evt.target.result;
+            document.getElementById("headerProfileImage").src = evt.target.result;
+        };
+        readerInstance.readAsDataURL(selectedFile);
+    }
+});
+
+/* POPULATE GRID GALLERY LOGIC */
+function renderUsers(){
+    const pool = JSON.parse(localStorage.getItem("fitcheck_users")) || [];
+    const targetBox = document.getElementById("usersList");
+    targetBox.innerHTML = "";
+    if(pool.length === 0){
+        targetBox.innerHTML = `<p class="text-slate-500 italic col-span-full py-2">No local active network logs registered yet.</p>`;
+        return;
+    }
+    pool.forEach(u => {
+        targetBox.innerHTML += `
+            <div class="glass rounded-xl p-4 flex items-center gap-3">
+                <img src="${u.image}" class="w-12 h-12 rounded-full object-cover border border-blue-500/40">
+                <div>
+                    <h4 class="font-bold text-sm">${u.name} (Age: ${u.age})</h4>
+                    <p class="text-xs text-slate-400">Track: ${u.goal}</p>
+                </div>
+            </div>`;
+    });
+}
+
+/* BMI FORM ROUTER PROCESSING METRICS ENGINE */
+document.getElementById("bmiForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const massWeight = parseFloat(document.getElementById("weight").value);
+    const metricHeight = parseFloat(document.getElementById("height").value) / 100;
+
+    if(!massWeight || !metricHeight) return;
+    const computedIndexValue = (massWeight / (metricHeight * metricHeight)).toFixed(1);
+
+    document.getElementById("result").classList.remove("hidden");
+    document.getElementById("recommendationSection").classList.remove("hidden");
+    document.getElementById("bmiValue").innerText = computedIndexValue;
+
+    if(computedIndexValue < 18.5){
+        currentBmiCategory = "Underweight";
+        document.getElementById("bmiCategory").innerText = "Underweight Baseline";
+        document.getElementById("bmiMessage").innerText = "Hypertrophy protocols & caloric loading structures enabled.";
+    } else if(computedIndexValue < 25){
+        currentBmiCategory = "Normal";
+        document.getElementById("bmiCategory").innerText = "Optimal Physiological Weight";
+        document.getElementById("bmiMessage").innerText = "Endurance profiles and cross-functional performance paths unlocked.";
+    } else {
+        currentBmiCategory = "Overweight";
+        document.getElementById("bmiCategory").innerText = "Overweight Categorization";
+        document.getElementById("bmiMessage").innerText = "Lipid oxidation mechanics and calorie deficit conditioning pathways active.";
+    }
+
+    generateCalendarMatrixGrid();
+    loadDayRoutineToUI(selectedTargetDay);
+    document.getElementById("recommendationSection").scrollIntoView({ behavior: 'smooth' });
+});
+
+/* BUILD UNLOCKED STRATEGIC 30-DAY CALENDAR GRID UI */
+function generateCalendarMatrixGrid() {
+    const calendarContainer = document.getElementById("calendarGrid");
+    calendarContainer.innerHTML = "";
+
+    for (let currentDayElementIndex = 1; currentDayElementIndex <= 30; currentDayElementIndex++) {
+        let interactionStateClasses = "";
+        let inlineStatusIcon = "";
+
+        if (currentDayElementIndex < appStreakUnlockedDay) {
+            // Already Finished Completed Block
+            interactionStateClasses = "bg-emerald-600/30 text-emerald-400 border border-emerald-500/50 cursor-pointer";
+            inlineStatusIcon = " ✓";
+        } else if (currentDayElementIndex === appStreakUnlockedDay) {
+            // Active Day Track Target
+            interactionStateClasses = "bg-blue-600 text-white border-2 border-blue-400 font-extrabold shadow-lg cursor-pointer scale-105 animate-pulse";
+        } else {
+            // Locked Block
+            interactionStateClasses = "bg-slate-900/40 text-slate-600 border border-white/5 opacity-50 cursor-not-allowed";
+        }
+
+        // Apply highlighting override to visually indicate selection
+        if(currentDayElementIndex === selectedTargetDay && currentDayElementIndex <= appStreakUnlockedDay) {
+            interactionStateClasses += " ring-4 ring-offset-2 ring-offset-slate-950 ring-indigo-500";
+        }
+
+        calendarContainer.innerHTML += `
+            <button type="button" 
+                    onclick="handleCalendarDayClickSelection(${currentDayElementIndex})" 
+                    ${currentDayElementIndex > appStreakUnlockedDay ? 'disabled' : ''} 
+                    class="p-4 rounded-xl flex flex-col items-center justify-center transition-all duration-200 text-center text-xs sm:text-sm font-semibold ${interactionStateClasses}">
+                Day ${currentDayElementIndex}${inlineStatusIcon}
+            </button>
+        `;
+    }
+    document.getElementById("calendarStatusText").innerText = `Day ${appStreakUnlockedDay} Active Baseline`;
+}
+
+/* MAP CALENDAR INTERACTION CLICK ACTION ROUTERS */
+function handleCalendarDayClickSelection(clickedDayNum) {
+    if(clickedDayNum > appStreakUnlockedDay) return;
+    selectedTargetDay = clickedDayNum;
+    generateCalendarMatrixGrid();
+    loadDayRoutineToUI(selectedTargetDay);
+}
+
+/* EXTRACT SPECIFIC CIRCUITS AND MOVES FROM CLASSIFIER TABLES */
+function loadDayRoutineToUI(dayId) {
+    document.getElementById("circuitTitleDay").innerText = `Day ${dayId}`;
+    const datasetGroup = WORKOUT_DATABASE[currentBmiCategory];
+    
+    // Cycle patterns dynamically: Odd days use the Day 1 routine template, even days use Day 2 template
+    const currentActiveExerciseCircuitArray = (dayId % 2 !== 0) ? datasetGroup.day1 : datasetGroup.day2;
+
+    // Render Preview List Blocks inside Dashboard panel
+    const listViewerBox = document.getElementById("exerciseList");
+    listViewerBox.innerHTML = "";
+    
+    currentActiveExerciseCircuitArray.forEach((exerciseItem, listIndex) => {
+        listViewerBox.innerHTML += `
+            <div class="flex items-center gap-4 bg-white/5 rounded-xl p-3 border border-white/5 hover:border-white/10 transition-all">
+                <span class="w-7 h-7 flex items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-slate-400 border border-white/10">${listIndex + 1}</span>
+                <img src="${exerciseItem.img}" class="w-12 h-12 object-cover rounded-lg border border-white/10">
+                <p class="font-semibold text-sm flex-1">${exerciseItem.name}</p>
+                <span class="text-xs text-blue-400 bg-blue-500/10 px-2.5 py-1 rounded-md border border-blue-500/20 font-mono">30s</span>
+            </div>
+        `;
+    });
+
+    // Handle Diet Panel Renders
+    const dietViewerBox = document.getElementById("dietList");
+    dietViewerBox.innerHTML = datasetGroup.diet.map(foodLineItem => `
+        <div class="p-4 rounded-xl bg-white/5 font-medium border-l-4 border-emerald-500 flex items-center text-sm">
+            ${foodLineItem}
+        </div>
+    `).join("");
+
+    // Wire up context actions to dynamically launch full screen modals
+    document.getElementById("launchCircuitBtn").onclick = function() {
+        initializeActiveCircuitExecutionLoop(currentActiveExerciseCircuitArray, dayId);
+    };
+}
+
+/* LAUNCH ACTIVE TIMED WORKOUT OVERLAY CIRCUIT LOOPS */
+function initializeActiveCircuitExecutionLoop(circuitArray, targetDayId) {
+    document.getElementById("circuitPlayerModal").classList.remove("hidden");
+    currentActiveIndex = 0;
+    executeCircuitStepIndex(circuitArray, targetDayId);
+}
+
+/* CYCLE STEPS ACROSS THE TRACK ACTIVE POOL ELEMENTS */
+function executeCircuitStepIndex(circuitArray, targetDayId) {
+    clearInterval(circuitTimerInstance);
+    
+    if(currentActiveIndex >= circuitArray.length) {
+        // Entire Movement Circuit Stack Completed Fully
+        terminateCircuit();
+        alert(`🎉 Awesome job! Today's exercises are finished!`);
+        
+        // Advance consecutive calendar streak tracking markers linearly
+        if(targetDayId === appStreakUnlockedDay) {
+            appStreakUnlockedDay++;
+            localStorage.setItem("fitcheck_unlocked_day", appStreakUnlockedDay);
+            selectedTargetDay = appStreakUnlockedDay;
+        }
+        
+        generateCalendarMatrixGrid();
+        loadDayRoutineToUI(selectedTargetDay);
+        return;
+    }
+
+    const currentExerciseItem = circuitArray[currentActiveIndex];
+    
+    // Bind current target metrics data directly inside active UI Player DOM containers
+    document.getElementById("playerDayTag").innerText = `Day ${targetDayId} - Active Mode`;
+    document.getElementById("playerName").innerText = currentExerciseItem.name;
+    document.getElementById("playerStepTracker").innerText = `Movement ${currentActiveIndex + 1} of ${circuitArray.length}`;
+    document.getElementById("playerImage").src = currentExerciseItem.img;
+    
+    countdownSecsRemaining = 30;
+    document.getElementById("playerCountdown").innerText = countdownSecsRemaining;
+    
+    isPlayerRunningState = true;
+    document.getElementById("playerPauseBtn").innerText = "Pause";
+
+    // Initialize Timer Tick Intervals
+    circuitTimerInstance = setInterval(function() {
+        if(isPlayerRunningState) {
+            countdownSecsRemaining--;
+            document.getElementById("playerCountdown").innerText = countdownSecsRemaining;
+            
+            if(countdownSecsRemaining <= 0) {
+                currentActiveIndex++;
+                executeCircuitStepIndex(circuitArray, targetDayId);
+            }
+        }
+    }, 1000);
+}
+
+/* PLAYER AUXILIARY CIRCUIT CONTROLS */
+function togglePlayerPause() {
+    isPlayerRunningState = !isPlayerRunningState;
+    document.getElementById("playerPauseBtn").innerText = isPlayerRunningState ? "Pause" : "Resume";
+}
+
+function advanceCircuitStep() {
+    // Force increment jump indexing
+    currentActiveIndex++;
+    // Extract dynamic runtime variables
+    const datasetGroup = WORKOUT_DATABASE[currentBmiCategory];
+    const contextActiveCircuitArray = (selectedTargetDay % 2 !== 0) ? datasetGroup.day1 : datasetGroup.day2;
+    executeCircuitStepIndex(contextActiveCircuitArray, selectedTargetDay);
+}
+
+function terminateCircuit() {
+    clearInterval(circuitTimerInstance);
+    document.getElementById("circuitPlayerModal").classList.add("hidden");
+}
+</script>
+
+</body>
+</html>
