@@ -7,6 +7,7 @@
     <title>FitCheck Pro Ultimate</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <style>
         body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
@@ -128,7 +129,7 @@
             <div id="exerciseList" class="space-y-3"></div>
         </div>
         <div class="glass rounded-[2rem] p-8">
-            <h3 class="text-2xl font-bold mb-6 flex items-center gap-2"> salads 🥗 Targeted Meal Plan</h3>
+            <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">🥗 Targeted Meal Plan</h3>
             <div id="dietList" class="space-y-3"></div>
         </div>
     </div>
@@ -180,9 +181,9 @@ const WORKOUT_DATABASE = {
             { name: "Cobra Stretch", img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500" }
         ],
         day2: [
-            { name: "Push-Ups", img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500" }, // Repeats
-            { name: "Bodyweight Squats", img: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=500" }, // Repeats
-            { name: "Plank Hold", img: "https://images.unsplash.com/photo-1566241477600-ac026ad43874?w=500" }, // Repeats
+            { name: "Push-Ups", img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500" },
+            { name: "Bodyweight Squats", img: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=500" },
+            { name: "Plank Hold", img: "https://images.unsplash.com/photo-1566241477600-ac026ad43874?w=500" },
             { name: "Pike Pushups", img: "https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=500" },
             { name: "Jump Squats", img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500" },
             { name: "Walking Lunges", img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500" },
@@ -207,9 +208,9 @@ const WORKOUT_DATABASE = {
             { name: "Quad Stretch", img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500" }
         ],
         day2: [
-            { name: "Jumping Jacks", img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500" }, // Repeats
-            { name: "Burpees", img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500" }, // Repeats
-            { name: "Mountain Climbers", img: "https://images.unsplash.com/photo-1598971639058-aba3c3219ca6?w=500" }, // Repeats
+            { name: "Jumping Jacks", img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500" },
+            { name: "Burpees", img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500" },
+            { name: "Mountain Climbers", img: "https://images.unsplash.com/photo-1598971639058-aba3c3219ca6?w=500" },
             { name: "Plyometric Lunges", img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500" },
             { name: "Tuck Jumps", img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500" },
             { name: "Russian Twists", img: "https://images.unsplash.com/photo-1566241477600-ac026ad43874?w=500" },
@@ -234,9 +235,9 @@ const WORKOUT_DATABASE = {
             { name: "Torso Twists", img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500" }
         ],
         day2: [
-            { name: "Low-Impact Stepping", img: "https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=500" }, // Repeats
-            { name: "Incline Pushups", img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500" }, // Repeats
-            { name: "Assisted Squats", img: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=500" }, // Repeats
+            { name: "Low-Impact Stepping", img: "https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=500" },
+            { name: "Incline Pushups", img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500" },
+            { name: "Assisted Squats", img: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=500" },
             { name: "Side Step Swings", img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500" },
             { name: "Modified Mountain Climbers", img: "https://images.unsplash.com/photo-1598971639058-aba3c3219ca6?w=500" },
             { name: "Seated Flutter Kicks", img: "https://images.unsplash.com/photo-1566241477600-ac026ad43874?w=500" },
@@ -248,6 +249,13 @@ const WORKOUT_DATABASE = {
         diet: ["🥦 High fiber foods", "🍗 Lean high-density protein", "🚫 Zero refined processed sugar", "🥗 Raw salads & greens"]
     }
 };
+
+/* CONNECT DATABASE ENDPOINTS */
+const SUPABASE_URL = "https://yjgzveywdqkaxfhadarj.supabase.co"; 
+const SUPABASE_KEY = "sb_publishable_OJOH7a0UviwvUd-3oqbv3w_Pz3oIZIA"; // Paste your copied sb_publishable key here inside quotes!
+
+// Initialize client pipeline integration
+const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 /* SYSTEM GLOBAL APP VARIABLES */
 let currentBmiCategory = "Normal";
@@ -275,7 +283,7 @@ window.onload = function(){
     
     // Pull saved unlocked milestones from local system database
     appStreakUnlockedDay = parseInt(localStorage.getItem("fitcheck_unlocked_day")) || 1;
-    renderUsers();
+    fetchCloudNetworkProfiles();
 };
 
 /* ELEMENT INTERACTION HANDLERS */
@@ -286,8 +294,25 @@ document.getElementById("startJourneyBtn").addEventListener("click", function() 
     document.getElementById("bmiSection").scrollIntoView({ behavior: 'smooth' });
 });
 
-/* SAVE CURRENT IDENTITY CORE METHOD */
-function saveProfile(){
+/* SYNC & FETCH FROM SUPABASE CLOUD TABLES */
+async function fetchCloudNetworkProfiles() {
+    try {
+        const { data, error } = await _supabase
+            .from('fitness_profiles')
+            .select('*');
+
+        if (error) throw error;
+        renderUsers(data || []);
+    } catch (err) {
+        console.error("Cloud fetch error:", err);
+        // Fallback to local storage if network fails
+        const localPool = JSON.parse(localStorage.getItem("fitcheck_users")) || [];
+        renderUsers(localPool);
+    }
+}
+
+/* SAVE CURRENT IDENTITY & SYNC TO SUPABASE */
+async function saveProfile(){
     const inputName = document.getElementById("userName").value.trim();
     if(!inputName) { alert("Please complete your full name label."); return; }
 
@@ -299,22 +324,28 @@ function saveProfile(){
         image: document.getElementById("profilePreview").src
     };
 
+    // Save locally first for instant feedback
     localStorage.setItem("fitcheck_profile", JSON.stringify(identityObject));
-
-    let arrayStore = JSON.parse(localStorage.getItem("fitcheck_users")) || [];
-    const duplicationMatchIndex = arrayStore.findIndex(element => element.name.toLowerCase() === identityObject.name.toLowerCase());
-    
-    if(duplicationMatchIndex !== -1) arrayStore[duplicationMatchIndex] = identityObject;
-    else arrayStore.push(identityObject);
-
-    localStorage.setItem("fitcheck_users", JSON.stringify(arrayStore));
 
     document.getElementById("profileHeading").innerText = identityObject.name;
     document.getElementById("headerProfileImage").src = identityObject.image;
-
-    renderUsers();
     toggleProfile();
-    alert("Profile configurations registered locally!");
+
+    try {
+        // Upload / Sync profile directly to Supabase cloud table
+        const { error } = await _supabase
+            .from('fitness_profiles')
+            .upsert(identityObject, { onConflict: 'name' });
+
+        if (error) throw error;
+        alert("Profile synchronized to cloud database successfully!");
+    } catch (err) {
+        console.error("Cloud sync failed:", err);
+        alert("Saved locally! (Cloud synchronization pending network check)");
+    }
+
+    // Refresh display matrix
+    fetchCloudNetworkProfiles();
 }
 
 /* BASELINE PROFILE AVATAR ENCODING HANDLER */
@@ -331,18 +362,17 @@ document.getElementById("profileImage").addEventListener("change", function(e){
 });
 
 /* POPULATE GRID GALLERY LOGIC */
-function renderUsers(){
-    const pool = JSON.parse(localStorage.getItem("fitcheck_users")) || [];
+function renderUsers(pool){
     const targetBox = document.getElementById("usersList");
     targetBox.innerHTML = "";
     if(pool.length === 0){
-        targetBox.innerHTML = `<p class="text-slate-500 italic col-span-full py-2">No local active network logs registered yet.</p>`;
+        targetBox.innerHTML = `<p class="text-slate-500 italic col-span-full py-2">No active global profiles registered yet.</p>`;
         return;
     }
     pool.forEach(u => {
         targetBox.innerHTML += `
             <div class="glass rounded-xl p-4 flex items-center gap-3">
-                <img src="${u.image}" class="w-12 h-12 rounded-full object-cover border border-blue-500/40">
+                <img src="${u.image || 'https://cdn-icons-png.flaticon.com/512/847/847969.png'}" class="w-12 h-12 rounded-full object-cover border border-blue-500/40">
                 <div>
                     <h4 class="font-bold text-sm">${u.name} (Age: ${u.age})</h4>
                     <p class="text-xs text-slate-400">Track: ${u.goal}</p>
@@ -393,18 +423,14 @@ function generateCalendarMatrixGrid() {
         let inlineStatusIcon = "";
 
         if (currentDayElementIndex < appStreakUnlockedDay) {
-            // Already Finished Completed Block
             interactionStateClasses = "bg-emerald-600/30 text-emerald-400 border border-emerald-500/50 cursor-pointer";
             inlineStatusIcon = " ✓";
         } else if (currentDayElementIndex === appStreakUnlockedDay) {
-            // Active Day Track Target
             interactionStateClasses = "bg-blue-600 text-white border-2 border-blue-400 font-extrabold shadow-lg cursor-pointer scale-105 animate-pulse";
         } else {
-            // Locked Block
             interactionStateClasses = "bg-slate-900/40 text-slate-600 border border-white/5 opacity-50 cursor-not-allowed";
         }
 
-        // Apply highlighting override to visually indicate selection
         if(currentDayElementIndex === selectedTargetDay && currentDayElementIndex <= appStreakUnlockedDay) {
             interactionStateClasses += " ring-4 ring-offset-2 ring-offset-slate-950 ring-indigo-500";
         }
@@ -433,11 +459,8 @@ function handleCalendarDayClickSelection(clickedDayNum) {
 function loadDayRoutineToUI(dayId) {
     document.getElementById("circuitTitleDay").innerText = `Day ${dayId}`;
     const datasetGroup = WORKOUT_DATABASE[currentBmiCategory];
-    
-    // Cycle patterns dynamically: Odd days use the Day 1 routine template, even days use Day 2 template
     const currentActiveExerciseCircuitArray = (dayId % 2 !== 0) ? datasetGroup.day1 : datasetGroup.day2;
 
-    // Render Preview List Blocks inside Dashboard panel
     const listViewerBox = document.getElementById("exerciseList");
     listViewerBox.innerHTML = "";
     
@@ -452,7 +475,6 @@ function loadDayRoutineToUI(dayId) {
         `;
     });
 
-    // Handle Diet Panel Renders
     const dietViewerBox = document.getElementById("dietList");
     dietViewerBox.innerHTML = datasetGroup.diet.map(foodLineItem => `
         <div class="p-4 rounded-xl bg-white/5 font-medium border-l-4 border-emerald-500 flex items-center text-sm">
@@ -460,7 +482,6 @@ function loadDayRoutineToUI(dayId) {
         </div>
     `).join("");
 
-    // Wire up context actions to dynamically launch full screen modals
     document.getElementById("launchCircuitBtn").onclick = function() {
         initializeActiveCircuitExecutionLoop(currentActiveExerciseCircuitArray, dayId);
     };
@@ -478,11 +499,9 @@ function executeCircuitStepIndex(circuitArray, targetDayId) {
     clearInterval(circuitTimerInstance);
     
     if(currentActiveIndex >= circuitArray.length) {
-        // Entire Movement Circuit Stack Completed Fully
         terminateCircuit();
         alert(`🎉 Awesome job! Today's exercises are finished!`);
         
-        // Advance consecutive calendar streak tracking markers linearly
         if(targetDayId === appStreakUnlockedDay) {
             appStreakUnlockedDay++;
             localStorage.setItem("fitcheck_unlocked_day", appStreakUnlockedDay);
@@ -496,7 +515,6 @@ function executeCircuitStepIndex(circuitArray, targetDayId) {
 
     const currentExerciseItem = circuitArray[currentActiveIndex];
     
-    // Bind current target metrics data directly inside active UI Player DOM containers
     document.getElementById("playerDayTag").innerText = `Day ${targetDayId} - Active Mode`;
     document.getElementById("playerName").innerText = currentExerciseItem.name;
     document.getElementById("playerStepTracker").innerText = `Movement ${currentActiveIndex + 1} of ${circuitArray.length}`;
@@ -508,7 +526,6 @@ function executeCircuitStepIndex(circuitArray, targetDayId) {
     isPlayerRunningState = true;
     document.getElementById("playerPauseBtn").innerText = "Pause";
 
-    // Initialize Timer Tick Intervals
     circuitTimerInstance = setInterval(function() {
         if(isPlayerRunningState) {
             countdownSecsRemaining--;
@@ -529,9 +546,7 @@ function togglePlayerPause() {
 }
 
 function advanceCircuitStep() {
-    // Force increment jump indexing
     currentActiveIndex++;
-    // Extract dynamic runtime variables
     const datasetGroup = WORKOUT_DATABASE[currentBmiCategory];
     const contextActiveCircuitArray = (selectedTargetDay % 2 !== 0) ? datasetGroup.day1 : datasetGroup.day2;
     executeCircuitStepIndex(contextActiveCircuitArray, selectedTargetDay);
